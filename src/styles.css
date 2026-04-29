@@ -1,0 +1,524 @@
+@import "tailwindcss";
+@import "@cloudflare/kumo/styles/tailwind";
+@source "../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/code/dist/*.js";
+
+/* ── The Bureaucratic Form Theme ─────────────────────────────────── */
+
+:root {
+  --paper-deep: #e8e2d4;
+  --paper-base: #f5f0e6;
+  --paper-bright: #faf8f1;
+  --paper-white: #fffdf7;
+
+  --ink-black: #1a1a1a;
+  --ink-gray: #5c5c5c;
+  --ink-light: #8a8680;
+
+  --bureau-red: #c41e3a;
+  --bureau-red-light: #d4485e;
+  --bureau-red-glow: rgba(196, 30, 58, 0.15);
+
+  --stamp-blue: #1e3a5f;
+  --stamp-blue-light: #2a5080;
+
+  --highlighter: #ffe566;
+  --highlighter-soft: rgba(255, 229, 102, 0.35);
+
+  --shadow-warm: rgba(74, 64, 48, 0.12);
+  --shadow-deep: rgba(74, 64, 48, 0.22);
+
+  --font-display: "Rye", "Georgia", serif;
+  --font-body: "Libre Baskerville", "Georgia", serif;
+  --font-typewriter: "Special Elite", "Courier New", monospace;
+  --font-stamp: "Anton", "Impact", sans-serif;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: var(--paper-base);
+  color: var(--ink-black);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Paper Grain Texture ────────────────────────────────────────── */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Typography ─────────────────────────────────────────────────── */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-typewriter {
+  font-family: var(--font-typewriter);
+}
+
+.font-stamp {
+  font-family: var(--font-stamp);
+}
+
+/* ── Kumo Overrides ─────────────────────────────────────────────── */
+
+[data-theme="workers"],
+.kumo-theme {
+  --color-kumo-base: var(--paper-base) !important;
+  --color-kumo-elevated: var(--paper-bright) !important;
+  --color-kumo-line: rgba(0, 0, 0, 0.1) !important;
+  --color-kumo-brand: var(--bureau-red) !important;
+  --color-kumo-default: var(--ink-black) !important;
+  --color-kumo-subtle: var(--ink-gray) !important;
+  --color-kumo-inactive: var(--ink-light) !important;
+  --color-kumo-control: var(--paper-bright) !important;
+  --color-kumo-secondary: var(--stamp-blue) !important;
+}
+
+/* ── Hand-Drawn Paper Card ──────────────────────────────────────── */
+
+.paper-card {
+  background: var(--paper-bright);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow:
+    2px 3px 8px var(--shadow-warm),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+  position: relative;
+}
+
+.paper-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, transparent 50%),
+    linear-gradient(225deg, rgba(0, 0, 0, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.paper-card-angled-1 {
+  transform: rotate(-0.8deg);
+}
+
+.paper-card-angled-2 {
+  transform: rotate(0.6deg);
+}
+
+.paper-card-angled-3 {
+  transform: rotate(-0.4deg);
+}
+
+/* ── Memo Header ────────────────────────────────────────────────── */
+
+.memo-header {
+  background: var(--paper-white);
+  border-bottom: 2px solid var(--ink-black);
+  position: relative;
+}
+
+.memo-header::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink-black);
+  opacity: 0.3;
+}
+
+/* ── Form Checkbox (Ink Drawn) ──────────────────────────────────── */
+
+.ink-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink-black);
+  border-radius: 3px 4px 3px 5px / 5px 3px 4px 3px;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ink-checkbox:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.ink-checkbox.checked {
+  background: var(--paper-bright);
+}
+
+.ink-checkbox svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+}
+
+.ink-checkbox path {
+  fill: none;
+  stroke: var(--ink-black);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.ink-checkbox.checked path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Rubber Stamp ───────────────────────────────────────────────── */
+
+.rubber-stamp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  background: var(--bureau-red);
+  color: var(--paper-white);
+  font-family: var(--font-stamp);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 3px solid var(--bureau-red-light);
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow:
+    0 4px 0 var(--bureau-red-light),
+    0 6px 12px var(--bureau-red-glow);
+  transform: translateY(0);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.rubber-stamp:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 0 0 var(--bureau-red-light),
+    0 2px 6px var(--bureau-red-glow);
+}
+
+.rubber-stamp:disabled {
+  background: var(--ink-light);
+  border-color: var(--ink-gray);
+  box-shadow: 0 4px 0 var(--ink-gray);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ── Stamp Mark ─────────────────────────────────────────────────── */
+
+.stamp-mark {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid var(--bureau-red);
+  color: var(--bureau-red);
+  font-family: var(--font-stamp);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  opacity: 0.85;
+  transform: rotate(-3deg);
+}
+
+.stamp-mark.blue {
+  border-color: var(--stamp-blue);
+  color: var(--stamp-blue);
+  transform: rotate(2deg);
+}
+
+.stamp-mark.rejected {
+  border-color: var(--bureau-red);
+  color: var(--bureau-red);
+  font-size: 28px;
+  padding: 8px 24px;
+  transform: rotate(-12deg) scale(1.1);
+  opacity: 0.9;
+  border-width: 4px;
+}
+
+/* ── Typewriter Ticker ──────────────────────────────────────────── */
+
+.typewriter-text {
+  font-family: var(--font-typewriter);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-black);
+}
+
+/* ── Manila Envelope ────────────────────────────────────────────── */
+
+.manila-envelope {
+  background: linear-gradient(180deg, #d4a84b 0%, #c49a3d 100%);
+  border: 1px solid #b08a30;
+  border-radius: 4px 6px 4px 5px / 5px 4px 6px 4px;
+  box-shadow:
+    3px 4px 12px var(--shadow-deep),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, #d4a84b 0%, #c49a3d 100%);
+  border-bottom: 1px solid #b08a30;
+  transform-origin: top center;
+  z-index: 2;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.envelope-body {
+  position: relative;
+  z-index: 1;
+  padding: 24px;
+}
+
+/* ── Filing Tab ─────────────────────────────────────────────────── */
+
+.filing-tab {
+  background: linear-gradient(180deg, #d4a84b 0%, #c49a3d 100%);
+  border: 1px solid #b08a30;
+  border-radius: 8px 8px 0 0;
+  padding: 6px 16px;
+  font-family: var(--font-typewriter);
+  font-size: 11px;
+  color: var(--ink-black);
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 -2px 4px var(--shadow-warm);
+  transition: transform 0.2s ease;
+}
+
+.filing-tab:hover {
+  transform: translateY(-4px);
+}
+
+/* ── Graph Paper ────────────────────────────────────────────────── */
+
+.graph-paper {
+  background-color: var(--paper-white);
+  background-image:
+    linear-gradient(rgba(62, 207, 239, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(62, 207, 239, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 3px;
+}
+
+/* ── Pencil Waveform ────────────────────────────────────────────── */
+
+.pencil-waveform {
+  width: 100%;
+  height: 48px;
+}
+
+.pencil-waveform path {
+  fill: none;
+  stroke: var(--ink-black);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+/* ── Coffee Stain ───────────────────────────────────────────────── */
+
+.coffee-stain {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid rgba(139, 119, 89, 0.12);
+  box-shadow:
+    inset 0 0 20px rgba(139, 119, 89, 0.06),
+    0 0 20px rgba(139, 119, 89, 0.04);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.coffee-stain::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px solid rgba(139, 119, 89, 0.08);
+}
+
+.coffee-stain::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(139, 119, 89, 0.08);
+  transform: translateX(-50%);
+}
+
+/* ── Paperclip ──────────────────────────────────────────────────── */
+
+.paperclip-decor {
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  width: 32px;
+  height: 48px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ── Red Pen Correction ─────────────────────────────────────────── */
+
+.red-pen-line {
+  position: relative;
+  display: inline;
+}
+
+.red-pen-line::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 50%;
+  height: 2px;
+  background: var(--bureau-red);
+  opacity: 0.7;
+  transform: rotate(-1deg);
+}
+
+/* ── Highlighted Text ───────────────────────────────────────────── */
+
+.highlighted {
+  background: var(--highlighter-soft);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+/* ── Form Field ─────────────────────────────────────────────────── */
+
+.form-field {
+  border-bottom: 1px solid var(--ink-light);
+  padding-bottom: 2px;
+  position: relative;
+}
+
+.form-field::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--ink-black);
+  transition: width 0.3s ease;
+}
+
+.form-field:focus-within::after {
+  width: 100%;
+}
+
+/* ── Torn Edge ──────────────────────────────────────────────────── */
+
+.torn-edge {
+  position: relative;
+}
+
+.torn-edge::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16 Q5 8 10 12 T20 8 T30 14 T40 8 L40 16 Z' fill='%23FAF8F1'/%3E%3C/svg%3E");
+  background-size: 40px 16px;
+  background-repeat: repeat-x;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-light);
+  border-radius: 4px;
+  border: 2px solid var(--paper-deep);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-gray);
+}
+
+/* ── Selection ──────────────────────────────────────────────────── */
+
+::selection {
+  background: var(--highlighter);
+  color: var(--ink-black);
+}
+
+/* ── Selection ──────────────────────────────────────────────────── */
+
+@keyframes ticker-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.ticker-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.2em;
+  background: var(--ink-black);
+  margin-left: 2px;
+  animation: ticker-blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
